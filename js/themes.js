@@ -13,6 +13,7 @@ const it = {
   bossType: 'virus',
   win: 'Server gerettet',
   lose: 'Server down',
+  blockedLabel: 'Angriffe abgewehrt',
 };
 
 const technik = {
@@ -29,6 +30,7 @@ const technik = {
   bossType: 'storm',
   win: 'Anlage gerettet',
   lose: 'Stillstand',
+  blockedLabel: 'Störungen abgewehrt',
 };
 
 const buero = {
@@ -47,4 +49,45 @@ const buero = {
   lose: 'Chaos im Büro',
 };
 
-export const THEMES = { it, technik, buero };
+const stromnetz = {
+  ...technik,
+  title: 'Halte das Netz stabil',
+  system: 'UMSPANNWERK',
+  bad: ['KURZSCHLUSS', 'ERDSCHLUSS', 'ÜBERSPANNUNG', 'ÜBERLAST', 'KABELFEHLER'],
+  good: ['WINDSTROM', 'SOLARSTROM', '50 Hz', '20 kV', '110 kV'],
+  win: 'Netz stabil',
+  lose: 'Stromausfall',
+};
+
+const verwaltung = {
+  ...it,
+  title: 'Halte die Verwaltung erreichbar',
+  system: 'FACHVERFAHREN',
+  scene: 'town',
+  bad: ['PHISHING', 'SCHADSOFTWARE', 'BRUTE FORCE', 'DATENABFLUSS', 'PORTSCAN'],
+  good: ['KFZ-ZULASSUNG', 'TERMIN', 'BAUANTRAG', 'ONLINE-ANTRAG', 'DATENSICHERUNG'],
+  wave: 'SPRECHTAG',
+  boss: 'RANSOMWARE',
+  bossType: 'lock',
+  win: 'Verwaltung läuft',
+  lose: 'System gesperrt',
+};
+
+const telefonnetz = {
+  ...it,
+  title: 'Halte die Leitung offen',
+  system: 'NETZKNOTEN',
+  systemIcon: 'antenna',
+  scene: 'network',
+  bad: ['KABELBRUCH', 'ÜBERLASTUNG', 'DDOS', 'STROMAUSFALL', 'SPAM-ANRUF'],
+  good: ['ANRUF', 'NOTRUF 112', 'GLASFASER', 'VIDEOANRUF', '5G'],
+  badIcon: 'bolt',
+  wave: 'FEIERABEND',
+  boss: 'BAGGER',
+  bossType: 'digger',
+  win: 'Leitung steht',
+  lose: 'Kein Netz',
+  blockedLabel: 'Störungen abgewehrt',
+};
+
+export const THEMES = { it, technik, buero, stromnetz, verwaltung, telefonnetz };

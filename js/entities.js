@@ -11,7 +11,7 @@ export function drawSystem(theme, hp, time) {
   roundRect(24, 96, 160, 600, 16, null, COLOR.line);
   roundRect(36, 108, 136, 120, 12, 'rgba(36,48,85,.6)');
   icon(theme.systemIcon, 104, 152, 54, COLOR.white);
-  text(theme.system, 104, 206, theme.system.length > 10 ? 12 : 15, COLOR.soft, 'center');
+  text(theme.system, 104, 206, theme.system.length > 10 ? 13 : 15, COLOR.soft, 'center');
 
   for (let i = 0; i < HP_MAX; i++) {
     const y = 248 + i * 84, alive = i < hp, blink = Math.floor(time * 2.5 + i * 0.7) % 4 !== 0;
@@ -101,7 +101,7 @@ export function drawBoss(b, theme, playerY) {
   g.save();
   g.translate(b.x, y);
   if (b.angry) g.translate(rand(-2, 2), rand(-2, 2));
-  ({ virus: virusBoss, storm: stormBoss, spam: spamBoss })[theme.bossType](b, hit, clamp((playerY - b.y) / 200, -1, 1));
+  ({ virus: virusBoss, storm: stormBoss, spam: spamBoss, lock: lockBoss, digger: diggerBoss })[theme.bossType](b, hit, clamp((playerY - b.y) / 200, -1, 1));
   g.restore();
 }
 
@@ -167,6 +167,54 @@ function spamBoss(b, hit) {
   roundRect(12, -46, 26, 14, 7, COLOR.ink);
   circle(-25, -39, 4, COLOR.red);
   circle(25, -39, 4, COLOR.red);
+}
+
+// A padlock that has taken the files hostage.
+function lockBoss(b, hit, look) {
+  const body = hit ? '#fff' : b.angry ? '#e0343a' : COLOR.red;
+  setGlow(b.angry ? '#ff2a20' : 'rgba(255,90,95,.6)', b.angry ? 40 : 24);
+  g.strokeStyle = hit ? '#fff' : '#aeb9ca';
+  g.lineWidth = 20;
+  g.beginPath(); g.moveTo(-42, -20); g.lineTo(-42, -56); g.arc(0, -56, 42, Math.PI, 0); g.lineTo(42, -20); g.stroke();
+  roundRect(-82, -28, 164, 124, 20, body);
+  setGlow(null);
+  roundRect(-74, -21, 148, 30, 12, 'rgba(255,255,255,.14)');
+  for (const x of [-34, 34]) {
+    roundRect(x - 17, 2, 34, 22, 8, COLOR.white);
+    circle(x, 13 + look * 5, 6, COLOR.ink);
+  }
+  g.strokeStyle = COLOR.ink; g.lineWidth = 6; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-54, -8); g.lineTo(-20, 0); g.moveTo(54, -8); g.lineTo(20, 0); g.stroke();
+  circle(0, 52, 11, COLOR.ink);
+  roundRect(-5, 54, 10, 26, 4, COLOR.ink);
+}
+
+// The classic enemy of every buried cable. Faces left, bucket first.
+function diggerBoss(b, hit) {
+  const paint = hit ? '#fff' : b.angry ? '#ff8a3d' : '#ffb52e', dark = hit ? '#fff' : '#c47f12';
+  const dig = Math.sin(b.age * (b.angry ? 5 : 2.6)) * 0.16;
+  setGlow(b.angry ? 'rgba(255,90,95,.6)' : 'rgba(255,181,46,.35)', 26);
+  roundRect(-34, 52, 138, 40, 20, '#2a3350');
+  setGlow(null);
+  for (let i = 0; i < 4; i++) circle(-12 + i * 31, 72, 11, '#4a5680');
+  roundRect(-24, -6, 122, 54, 10, paint);
+  roundRect(58, -22, 40, 30, 8, dark);
+  roundRect(-18, -70, 66, 70, 10, paint);
+  roundRect(-10, -62, 50, 38, 6, '#1b2747');
+  circle(4, -42, 6, COLOR.red);
+  circle(26, -42, 6, COLOR.red);
+  g.save();
+  g.translate(-18, 6);
+  g.rotate(dig);
+  g.lineJoin = g.lineCap = 'round';
+  g.strokeStyle = dark; g.lineWidth = 20;
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(-46, -62); g.lineTo(-88, 6); g.stroke();
+  g.strokeStyle = paint; g.lineWidth = 12;
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(-46, -62); g.lineTo(-88, 6); g.stroke();
+  g.fillStyle = hit ? '#fff' : '#8d9bc0';
+  g.beginPath(); g.moveTo(-100, 0); g.lineTo(-66, 4); g.lineTo(-70, 38); g.quadraticCurveTo(-92, 50, -116, 34); g.fill();
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-116 + i * 13, 34); g.lineTo(-112 + i * 13, 52); g.lineTo(-104 + i * 13, 38); g.fill(); }
+  g.restore();
 }
 
 export const BOSS_REACH = 105;

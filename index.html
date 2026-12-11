@@ -22,7 +22,7 @@
       <div class="rank">
         <div id="grade" class="grade"></div>
         <div>
-          <small>Ihr Rang</small>
+          <small>Ihr Ergebnis</small>
           <div id="rank"></div>
         </div>
       </div>
@@ -31,13 +31,13 @@
       <div class="stats">
         <div class="stat highlight"><b id="stat-score">0</b><span>Punkte</span></div>
         <div class="stat"><b id="stat-accuracy">0 %</b><span>Trefferquote</span></div>
-        <div class="stat"><b id="stat-blocked">0</b><span>Angriffe abgewehrt</span></div>
+        <div class="stat"><b id="stat-blocked">0</b><span id="blocked-label">Angriffe abgewehrt</span></div>
         <div class="stat"><b id="stat-combo">x1</b><span>Beste Combo</span></div>
-        <div class="stat"><b id="stat-friendly">0</b><span>Echte getroffen</span></div>
+        <div class="stat"><b id="stat-friendly">0</b><span>Falsch getroffen</span></div>
         <div class="stat"><b id="stat-best">0</b><span>Bestwert</span></div>
       </div>
       <span id="new-best" class="badge" hidden>NEUER BESTWERT</span>
-      <button class="button primary" id="open-invite">Lukas einladen</button>
+      <button class="button primary" id="open-invite">Zum Gespräch einladen</button>
       <div class="row">
         <button class="button" id="again">Nochmal spielen</button>
         <button class="button" id="home-end">⌂ Zum Start</button>
@@ -47,7 +47,7 @@
 
   <div id="invite" class="overlay">
     <div class="dialog">
-      <h2>Lukas einladen</h2>
+      <h2>Zum Gespräch einladen</h2>
       <div id="invite-address" class="address"></div>
       <div class="row">
         <button class="button primary" id="copy-address">Adresse kopieren</button>

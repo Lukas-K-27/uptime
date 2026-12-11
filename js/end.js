@@ -5,11 +5,11 @@ import { state } from './state.js';
 const $ = (id) => document.getElementById(id);
 
 const RANKS = [
-  { min: 95, grade: 'S', name: 'Lukas-Level', line: 'Ernsthaft: Wir sollten uns kennenlernen.' },
-  { min: 82, grade: 'A', name: 'Senior', line: 'Sie könnten das beruflich machen.' },
-  { min: 65, grade: 'B', name: 'Fachkraft', line: 'Solide. Das System dankt.' },
-  { min: 45, grade: 'C', name: 'Azubi', line: 'Guter Start.' },
-  { min: 0, grade: 'D', name: 'Praktikant', line: 'Nochmal? Übung macht den Meister.' },
+  { min: 95, grade: 'S', name: 'Ausgezeichnet', line: 'Besser geht es kaum.' },
+  { min: 82, grade: 'A', name: 'Sehr gut', line: 'Fast nichts durchgelassen.' },
+  { min: 65, grade: 'B', name: 'Gut', line: 'Das System lief stabil.' },
+  { min: 45, grade: 'C', name: 'Solide', line: 'Ein paar Störungen kamen durch.' },
+  { min: 0, grade: 'D', name: 'Knapp', line: 'Der zweite Versuch läuft meist besser.' },
 ];
 
 function rate(won) {
@@ -40,6 +40,7 @@ export function showResult(won) {
 
   $('result').textContent = won ? state.theme.win : state.theme.lose;
   $('result').className = won ? 'won' : 'lost';
+  $('blocked-label').textContent = state.theme.blockedLabel;
   $('grade').textContent = r.grade;
   $('grade').className = `grade grade-${r.grade}`;
   $('rank').textContent = r.name;
@@ -68,7 +69,7 @@ export function hideResult() {
 
 function prepareInvite(grade) {
   const subject = `Einladung zum Gespräch${state.company ? ' | ' + state.company : ''}`;
-  const body = `Hallo ${AUTHOR.name.split(' ')[0]},\n\nwir haben UPTIME gespielt (Note ${grade}, ${state.score} Punkte) und würden dich gern zu einem Gespräch einladen.\n\nViele Grüße\n`;
+  const body = `Hallo ${AUTHOR.name},\n\nwir haben UPTIME gespielt (Note ${grade}, ${state.score} Punkte) und möchten Sie gern zu einem Gespräch einladen.\n\nViele Grüße\n`;
   const q = encodeURIComponent;
   $('invite-address').textContent = AUTHOR.email;
   $('invite-gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${AUTHOR.email}&su=${q(subject)}&body=${q(body)}`;

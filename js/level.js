@@ -7,15 +7,15 @@ import { pointer, keys, takeClick, takeFire } from './input.js';
 import { drawSystem, drawPlayer, drawPacket, drawPowerUp, drawBoss, BOSS_REACH, SYSTEM_EDGE, FIELD } from './entities.js';
 
 export const PHASES = [
-  { boss: false, duration: 45, spawnEvery: 0.95, speed: 230, badShare: 0.56, zigzag: 0.25 },
-  { boss: true, duration: 60, spawnEvery: 0.7, speed: 290, badShare: 0.6, zigzag: 0.2 },
+  { boss: false, duration: 32, spawnEvery: 0.95, speed: 230, badShare: 0.56, zigzag: 0.25 },
+  { boss: true, duration: 50, spawnEvery: 0.7, speed: 290, badShare: 0.6, zigzag: 0.2 },
 ];
 
 export function createLevel(cfg) {
   const theme = state.theme;
   const player = { x: 300, y: H / 2, recoil: 0, muzzle: 0, hurt: 0 };
   const packets = [], shots = [], powerUps = [];
-  const boss = cfg.boss ? { x: W + 260, y: H / 2, hp: 34, max: 34, dir: 1, hit: 0, age: 0, volley: 3.5, beamIn: 6, beam: null, angry: false } : null;
+  const boss = cfg.boss ? { x: W + 260, y: H / 2, hp: 30, max: 30, dir: 1, hit: 0, age: 0, volley: 3.5, beamIn: 6, beam: null, angry: false } : null;
   let timeLeft = cfg.duration, spawnIn = 0.6, cooldown = 0, powerUpIn = 9;
 
   function damage() {
@@ -183,7 +183,7 @@ export function createLevel(cfg) {
     state.shake = 0.45;
     state.flash = 0.25;
     state.freeze = 0.25;
-    shout(theme.boss + ' BESIEGT!');
+    shout(theme.boss + ' GESTOPPT!');
   }
 
   function draw() {

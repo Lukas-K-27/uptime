@@ -13,8 +13,12 @@ import { showResult, hideResult, wireEndScreen } from './end.js';
 // The company name and theme come from the URL, e.g. ?firma=Beispiel+GmbH&thema=technik
 function readSettings() {
   const params = new URLSearchParams(location.search);
-  const company = (params.get('firma') || '').replace(/[^\p{L}\p{N} .&-]/gu, '').trim().slice(0, 48);
-  const theme = THEMES[params.get('thema')] || THEMES.it;
+  // Short links (/thema/Name-Firma) arrive as "name" with hyphens instead of spaces.
+  const name = params.get('firma') || (params.get('name') || '').replace(/-/g, ' ');
+  const company = name.replace(/[^\p{L}\p{N} .&-]/gu, '').trim().slice(0, 48);
+  let theme = THEMES[params.get('thema')] || THEMES.it;
+  // Public authorities get the matching scenario even from a generic link.
+  if (theme === THEMES.it && /^(Landkreis|Stadt|Gemeinde|Amt) /.test(company)) theme = THEMES.verwaltung;
   return { company, theme };
 }
 

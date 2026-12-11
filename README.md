@@ -24,7 +24,7 @@ js/entities.js    Darstellung der Spielobjekte
 js/scene.js       Animierte Hintergründe
 js/screens.js     HUD, Menüs, Übergänge
 js/end.js         Auswertung
-js/themes.js      Szenarien (IT, Technik, Büro)
+js/themes.js      Szenarien: Begriffe, Gegner, Hintergrund
 ```
 
 ## Parameter
@@ -32,7 +32,20 @@ js/themes.js      Szenarien (IT, Technik, Büro)
 | Parameter | Bedeutung | Beispiel |
 |---|---|---|
 | `firma` | Angezeigter Name | `?firma=Beispiel+GmbH` |
-| `thema` | `it`, `technik` oder `buero` | `&thema=technik` |
+| `thema` | Szenario, siehe unten | `&thema=stromnetz` |
+
+Kurzform: `/stromnetz/Beispiel-GmbH` (Weiterleitung in `vercel.json`).
+
+## Szenarien
+
+| Thema | Was geschützt wird | Endgegner |
+|---|---|---|
+| `it` | Server im Rechenzentrum | Botnet |
+| `technik` | Elektrische Anlage | Gewitter |
+| `buero` | Büro | Spamwelle |
+| `stromnetz` | Umspannwerk | Gewitter |
+| `verwaltung` | Fachverfahren einer Verwaltung | Ransomware |
+| `telefonnetz` | Netzknoten | Bagger |
 
 ## Lokal starten
 

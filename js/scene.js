@@ -260,7 +260,130 @@ function city() {
   return { layers: [[back, 0], [far, 5], [mid, 15], [street, 40]], lights, haze: '#8a6a86' };
 }
 
-const SCENES = { grid, servers, city };
+// ---------------------------------------------------------------- small town at dawn
+function town() {
+  const lights = [], turbines = [];
+  const back = makeLayer(11, (ctx, r) => {
+    sky(ctx, [[0, '#14203f'], [0.4, '#2b3f66'], [0.66, '#6d6a86'], [0.8, '#c08a72'], [1, '#2a3142']]);
+    for (let i = 0; i < 40; i++) { ctx.globalAlpha = 0.15 + r() * 0.4; ctx.fillStyle = '#fff'; ctx.fillRect(r() * W, r() * 220, 1.3, 1.3); }
+    ctx.globalAlpha = 1;
+    softLight(ctx, 900, 560, 520, '255,180,120', 0.35);
+  }, 1);
+  const hills = makeLayer(12, (ctx, r, main) => {
+    const height = (x) => 540 - 26 * Math.sin((x / W) * Math.PI * 2 + 0.6) - 14 * Math.sin((x / W) * Math.PI * 4 + 2);
+    ctx.fillStyle = '#37455c';
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 16) ctx.lineTo(x, height(x));
+    ctx.lineTo(W, H); ctx.fill();
+    for (let i = 0; i < 5; i++) {
+      const x = 120 + i * 240 + r() * 50, y = height(x);
+      ctx.strokeStyle = '#4c5f7c'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 74); ctx.stroke();
+      if (main) turbines.push({ x, y: y - 74, phase: r() * 6, speed: 0.5 + r() * 0.3 });
+    }
+  });
+  const houses = makeLayer(13, (ctx, r, main) => {
+    const ground = 664;
+    const pane = (x, y, w, h, on) => {
+      ctx.fillStyle = on ? '#ffcf6b' : '#2b3650';
+      ctx.fillRect(x, y, w, h);
+      if (on && main && r() < 0.5) lights.push({ x: x + w / 2, y: y + h / 2, color: '#ffcf6b', phase: r() * 9, speed: 18 });
+    };
+    const roof = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x - 7, y); ctx.lineTo(x + w / 2, y - h); ctx.lineTo(x + w + 7, y); ctx.fill(); };
+    const house = (x, w, h) => {
+      ctx.fillStyle = '#1f2940'; ctx.fillRect(x, ground - h, w, h);
+      roof(x, ground - h, w, 34 + r() * 14, '#4a3340');
+      for (let wy = ground - h + 14; wy < ground - 22; wy += 30) for (let wx = x + 12; wx < x + w - 18; wx += 26) pane(wx, wy, 12, 15, r() < 0.45);
+    };
+    for (const [x, w, h] of [[10, 96, 84], [118, 84, 112], [214, 104, 78], [560, 92, 96], [664, 108, 118], [1010, 88, 86], [1110, 98, 110], [1214, 60, 76]]) house(x, w, h);
+    // church
+    ctx.fillStyle = '#232e47'; ctx.fillRect(338, ground - 120, 150, 120);
+    roof(338, ground - 120, 150, 58, '#3d3142');
+    ctx.fillStyle = '#283450'; ctx.fillRect(462, ground - 240, 58, 240);
+    roof(462, ground - 240, 58, 96, '#3d3142');
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = '#e0a85a'; ctx.beginPath(); ctx.roundRect(356 + i * 26, ground - 88, 11, 44, 6); ctx.fill(); }
+    // town hall with clock and flag
+    ctx.fillStyle = '#2a3654'; ctx.fillRect(800, ground - 150, 190, 150);
+    ctx.fillStyle = '#394768'; ctx.fillRect(792, ground - 158, 206, 10);
+    ctx.fillStyle = '#2f3c5c'; ctx.fillRect(868, ground - 214, 54, 58);
+    roof(868, ground - 214, 54, 44, '#4a3340');
+    ctx.fillStyle = '#ffe9b8'; ctx.beginPath(); ctx.arc(895, ground - 186, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#2a3142'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(895, ground - 196); ctx.lineTo(895, ground - 186); ctx.lineTo(888, ground - 182); ctx.stroke();
+    for (let row = 0; row < 2; row++) for (let i = 0; i < 6; i++) pane(814 + i * 29, ground - 134 + row * 46, 16, 26, r() < 0.8);
+    ctx.fillStyle = '#151d31'; ctx.beginPath(); ctx.roundRect(880, ground - 40, 30, 40, [15, 15, 0, 0]); ctx.fill();
+  });
+  const street = makeLayer(14, (ctx, r) => {
+    ctx.fillStyle = '#161d2e'; ctx.fillRect(0, 662, W, 58);
+    for (let i = 0; i < 6; i++) {
+      const x = 70 + i * 213 + r() * 40;
+      ctx.fillStyle = '#1b2b30';
+      for (const [dx, dy, rad] of [[0, 0, 26], [-18, 12, 20], [19, 11, 21]]) { ctx.beginPath(); ctx.arc(x + dx, 634 + dy, rad, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillRect(x - 3, 644, 6, 30);
+    }
+  });
+  return { layers: [[back, 0], [hills, 6], [houses, 18], [street, 42]], lights, turbines, haze: '#c79a86' };
+}
+
+// ---------------------------------------------------------------- phone network: masts above, fibre below
+function network() {
+  const lights = [], wires = [];
+  const back = makeLayer(21, (ctx, r) => {
+    sky(ctx, [[0, '#0d1030'], [0.45, '#1d1a4a'], [0.75, '#43275f'], [0.88, '#63305f'], [1, '#17152c']]);
+    for (let i = 0; i < 80; i++) { ctx.globalAlpha = 0.2 + r() * 0.5; ctx.fillStyle = '#fff'; ctx.fillRect(r() * W, r() * 340, 1.3, 1.3); }
+    ctx.globalAlpha = 1;
+    softLight(ctx, 700, 600, 620, '210,90,170', 0.2);
+  }, 1);
+  const far = makeLayer(22, (ctx, r) => {
+    for (let x = 0; x < W;) {
+      const w = 46 + r() * 60, h = 70 + r() * 150;
+      ctx.fillStyle = '#211f45'; ctx.fillRect(x, 620 - h, w, h + 20);
+      for (let y = 632 - h; y < 606; y += 15) for (let wx = x + 7; wx < x + w - 8; wx += 11) if (r() < 0.28) { ctx.fillStyle = 'rgba(255,214,150,.4)'; ctx.fillRect(wx, y, 4, 6); }
+      x += w + 3 + r() * 9;
+    }
+  });
+  const masts = makeLayer(23, (ctx, r, main) => {
+    const ground = 622;
+    const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+    for (const [x, h] of [[200, 330], [626, 270], [1050, 350]]) {
+      const top = ground - h;
+      ctx.lineCap = 'round'; ctx.strokeStyle = '#5c5a92'; ctx.lineWidth = 3;
+      line(x - 5, top, x - 30, ground); line(x + 5, top, x + 30, ground);
+      ctx.lineWidth = 1.5;
+      for (let y = top; y < ground - 20; y += 30) {
+        const a = 5 + ((y - top) / h) * 25, b = 5 + ((y + 30 - top) / h) * 25;
+        line(x - a, y, x + b, y + 30); line(x + a, y, x - b, y + 30); line(x - a, y, x + a, y);
+      }
+      ctx.lineWidth = 3; line(x, top, x, top - 34);
+      for (const dy of [8, 66]) {
+        line(x - 26, top + dy + 18, x + 26, top + dy + 18);
+        ctx.fillStyle = '#c9cdea';
+        for (const dx of [-30, -6, 18]) { ctx.beginPath(); ctx.roundRect(x + dx, top + dy, 12, 38, 4); ctx.fill(); }
+      }
+      ctx.strokeStyle = 'rgba(255,150,215,.4)'; ctx.lineWidth = 2.5;
+      for (const rad of [26, 44, 62]) for (const a of [0, Math.PI]) { ctx.beginPath(); ctx.arc(x, top - 34, rad, a - 0.55, a + 0.55); ctx.stroke(); }
+      if (main) lights.push({ x, y: top - 36, color: '#ff5a4a', phase: x, blink: true, speed: 18 });
+    }
+  });
+  // cut through the ground: the cables run below the street
+  const ground = makeLayer(24, (ctx, r, main) => {
+    ctx.fillStyle = '#1a1936'; ctx.fillRect(0, 620, W, 100);
+    ctx.fillStyle = '#2c2a55'; ctx.fillRect(0, 620, W, 6);
+    for (let i = 0; i < 60; i++) { ctx.fillStyle = 'rgba(140,130,200,.14)'; ctx.fillRect(r() * W, 634 + r() * 80, 5, 3); }
+    [['#ff6fb5', 646], ['#4fd8ff', 662], ['#ffd23f', 678]].forEach(([color, y], k) => {
+      for (let i = 0; i < 4; i++) {
+        const x0 = i * 320, sag = k % 2 ? -5 : 5;
+        ctx.strokeStyle = color; ctx.globalAlpha = 0.45; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x0, y); ctx.quadraticCurveTo(x0 + 160, y + sag * 2, x0 + 320, y); ctx.stroke();
+        ctx.globalAlpha = 1;
+        if (main) wires.push({ x0, x1: x0 + 320, y, sag });
+      }
+    });
+  });
+  return { layers: [[back, 0], [far, 6], [masts, 18], [ground, 42]], lights, wires, wireSpeed: 42, pulseEvery: 1, pulse: '#ffffff', haze: '#b0629c' };
+}
+
+const SCENES = { grid, servers, city, town, network };
 let scene = null, travelled = 0;
 
 export function buildScene(name) {
@@ -299,11 +422,11 @@ export function drawScene(g, time, dt, speed = 1) {
     g.save();
     g.shadowColor = '#ffd400';
     g.shadowBlur = 8;
-    g.fillStyle = '#ffe680';
+    g.fillStyle = scene.pulse || '#ffe680';
     scene.wires.forEach((w, i) => {
-      if (i % 3) return;
+      if (i % (scene.pulseEvery || 3)) return;
       const p = (time * 0.35 + i * 0.37) % 1;
-      const x = w.x0 + (w.x1 - w.x0) * p + offsetFor(18), y = w.y + 4 * w.sag * p * (1 - p);
+      const x = w.x0 + (w.x1 - w.x0) * p + offsetFor(scene.wireSpeed || 18), y = w.y + 4 * (scene.wireSpeed ? w.sag / 2 : w.sag) * p * (1 - p);
       for (const wrap of [0, W, -W]) {
         if (x + wrap < -10 || x + wrap > W + 10) continue;
         g.beginPath(); g.arc(x + wrap, y, 2.4, 0, Math.PI * 2); g.fill();
