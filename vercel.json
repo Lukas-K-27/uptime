@@ -1,7 +1,7 @@
 {
   "redirects": [
     {
-      "source": "/:thema(it|technik|buero|stromnetz|verwaltung|telefonnetz)/:name",
+      "source": "/:thema(it|technik|buero|stromnetz|verwaltung|telefonnetz|richtfunk|rechenzentrum)/:name",
       "destination": "/?thema=:thema&name=:name",
       "permanent": false
     }

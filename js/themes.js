@@ -90,4 +90,29 @@ const telefonnetz = {
   blockedLabel: 'Störungen abgewehrt',
 };
 
-export const THEMES = { it, technik, buero, stromnetz, verwaltung, telefonnetz };
+const richtfunk = {
+  ...telefonnetz,
+  title: 'Halte die Funkstrecke stabil',
+  system: 'RICHTFUNK',
+  bad: ['REGENDÄMPFUNG', 'INTERFERENZ', 'KRAN IM STRAHL', 'STROMAUSFALL', 'DDOS'],
+  good: ['10 Gbit/s', 'BACKUP', 'VPN', 'VIDEOKONFERENZ', 'MONITORING OK'],
+  wave: 'SCHAUER',
+  boss: 'STARKREGEN',
+  bossType: 'storm',
+  win: 'Strecke steht',
+  lose: 'Link down',
+};
+
+const rechenzentrum = {
+  ...it,
+  title: 'Halte das Rechenzentrum am Laufen',
+  system: 'RECHENZENTRUM',
+  bad: ['PHISHING', 'RANSOMWARE', 'DDOS', 'DATENABFLUSS', 'ÜBERHITZUNG'],
+  good: ['E-AKTE', 'ONLINE-ANTRAG', 'UPDATE', 'BACKUP', 'TICKET GELÖST'],
+  wave: 'MONTAG 8 UHR',
+  boss: 'BOTNET',
+  win: 'Alle Dienste online',
+  lose: 'Rechenzentrum down',
+};
+
+export const THEMES = { it, technik, buero, stromnetz, verwaltung, telefonnetz, richtfunk, rechenzentrum };
